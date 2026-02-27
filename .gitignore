@@ -1,0 +1,16 @@
+.DS_Store
+Thumbs.db
+.env
+backend/.env
+.venv/
+venv/
+__pycache__/
+*.pyc
+backend/firebase-service-account*.json
+
+node_modules/
+frontend/.next/
+frontend/out/
+
+.idea/
+.vscode/

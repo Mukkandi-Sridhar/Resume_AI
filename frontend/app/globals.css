@@ -1,0 +1,73 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --bg: #f8fafc;
+  --ink: #0f172a;
+  --muted: #475569;
+  --card: rgba(255, 255, 255, 0.88);
+  --line: rgba(148, 163, 184, 0.26);
+  --brand: #4f46e5;
+  --accent: #14b8a6;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  background:
+    radial-gradient(circle at 6% 8%, rgba(79, 70, 229, 0.20), transparent 34%),
+    radial-gradient(circle at 92% 4%, rgba(20, 184, 166, 0.20), transparent 30%),
+    linear-gradient(152deg, #f8fafc 0%, #f3f8ff 58%, #f8fafc 100%);
+  color: var(--ink);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.paper-page {
+  background: #ffffff;
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.10);
+}
+
+.lux-card {
+  border: 1px solid var(--line);
+  background: var(--card);
+  backdrop-filter: blur(12px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.66),
+    0 8px 24px rgba(15, 23, 42, 0.09);
+}
+
+.lux-title {
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.lux-pill {
+  border: 1px solid rgba(79, 70, 229, 0.2);
+  background: rgba(79, 70, 229, 0.08);
+  color: var(--brand);
+}
+
+.mesh-outline {
+  position: relative;
+}
+
+.mesh-outline::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  border-radius: inherit;
+  background: linear-gradient(145deg, rgba(79, 70, 229, 0.5), rgba(20, 184, 166, 0.35), rgba(79, 70, 229, 0.2));
+  opacity: 0.28;
+}

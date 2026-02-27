@@ -1,0 +1,2 @@
+"""RecruiterAI backend package."""
+
