@@ -35,8 +35,8 @@ class AIClient:
             "Content-Type": "application/json"
         }
         
-        compact_system_prompt = system_prompt.strip()[:1200]
-        compact_user_prompt = user_prompt.strip()[:2400]
+        compact_system_prompt = system_prompt.strip()[:4000]
+        compact_user_prompt = user_prompt.strip()[:4000]
         
         body = {
             "model": self.settings.openai_model,

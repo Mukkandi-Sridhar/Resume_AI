@@ -104,5 +104,6 @@ def _is_empty_value(value: Any) -> bool:
     if isinstance(value, list):
         return len(value) == 0
     if isinstance(value, dict):
-        return len(value) == 0
+        # A dictionary is empty if all its string values are empty
+        return all(_is_empty_value(v) for v in value.values())
     return False

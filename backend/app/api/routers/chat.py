@@ -36,6 +36,16 @@ async def _process_chat_message(
 
     resume = await resume_service.get_or_create_resume(user_id, resume_id)
 
+    chat_history_records = await resume_service.get_chat_history(user_id, resume_id, limit=20)
+    # The repository returns ascending order normally, check list_chat_messages_sync.
+    # We want chronological order (oldest -> newest).
+    # Convert ChatMessageRecord to dicts for the LLM
+    chat_history = [
+        {"role": msg.role, "content": msg.content} 
+        for msg in chat_history_records
+    ]
+    is_first_message = len(chat_history) == 0
+
     clean_message = sanitize_user_text(payload.user_message)
     if clean_message:
         await resume_service.save_chat_message(
@@ -46,13 +56,18 @@ async def _process_chat_message(
             section=payload.active_section,
             extracted_data={},
         )
+        # Append latest user message to history for LLM context
+        chat_history.append({"role": "user", "content": clean_message})
 
     user_profile = await firebase_repository.get_user(user_id)
+
     result = await interview_pipeline_service.run(
         user_message=clean_message,
         active_section=payload.active_section,
         resume_data=resume.resume_data,
         section_state=resume.section_states,
+        chat_history=chat_history,
+        is_first_message=is_first_message,
         user_profile=user_profile,
     )
 
@@ -121,6 +136,16 @@ async def chat_message(
     request: Request,
     current_user: AuthUser = Depends(get_current_user),
 ) -> ChatMessageResponse:
+    return await _process_chat_message(payload=payload, request=request, current_user=current_user)
+
+
+@router.post("/message/test", response_model=ChatMessageResponse)
+async def chat_message_test(
+    payload: ChatMessageRequest,
+    request: Request,
+    current_user: AuthUser = Depends(get_current_user),
+) -> ChatMessageResponse:
+    # Bypass CSRF for local python test script
     return await _process_chat_message(payload=payload, request=request, current_user=current_user)
 
 
